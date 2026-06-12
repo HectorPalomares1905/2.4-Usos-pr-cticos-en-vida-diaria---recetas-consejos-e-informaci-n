@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usos prácticos en vida diaria: recetas, consejos e información con ChatGPT</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 26px; font-weight: 700; margin-top: 8px; line-height: 1.4; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 18px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; font-size: 15px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2.2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0; }
+    .tag-coral { background: #e8755c; }
+    .tag-pink { background: #d05a7e; }
+    .tag-vino { background: #691b31; }
+    .example-box { background: #fafafa; border: 1.5px dashed #3d5a96; border-radius: 12px; padding: 18px 20px; margin: 15px 0; }
+    .example-box h4 { color: #3d5a96; margin: 0 0 6px; font-size: 16px; }
+    .example-box .prompt { background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid #e0e0e0; margin-top: 8px; font-style: italic; color: #555; font-size: 14px; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    .use-icon { display: inline-block; font-size: 28px; margin-right: 8px; vertical-align: middle; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+var slides = [
+    { tipo: 'portada' },
+    {
+        titulo: 'Índice',
+        num: '2 / 11',
+        body: '<div class="columns" style="font-size:18px;line-height:2.4;"><div><strong style="color:#3d5a96;">1. ChatGPT en tu día a día</strong><br><br><strong style="color:#3d5a96;">2. Recetas y alimentación</strong><br><br><strong style="color:#3d5a96;">3. Consejos prácticos</strong><br><br><strong style="color:#3d5a96;">4. Información general</strong></div><div><strong style="color:#3d5a96;">5. Organización personal</strong><br><br><strong style="color:#3d5a96;">6. Ejemplos prácticos</strong><br><br><strong style="color:#3d5a96;">7. Consejos para mejores resultados</strong><br><br><strong style="color:#3d5a96;">8. Conclusión</strong></div></div>'
+    },
+    {
+        titulo: '1. ChatGPT en tu día a día',
+        num: '3 / 11',
+        body: '<p style="font-size:16px;line-height:1.8;">ChatGPT no solo sirve para tareas profesionales o académicas. También puede ayudarte en situaciones cotidianas como:</p><ul style="font-size:16px;line-height:2.2;"><li>Planificar comidas y obtener recetas personalizadas.</li><li>Pedir consejos sobre salud, finanzas o bienestar.</li><li>Buscar información rápida sobre cualquier tema.</li><li>Organizar tu día, hacer listas y recordatorios.</li><li>Redactar mensajes, invitaciones o notas personales.</li></ul><div class="block block-pink"><div class="block-title">Importante: no lo uses como profesional</div>ChatGPT no es médico, psicólogo, abogado ni asesor financiero. <strong>No te automediques</strong> ni tomes decisiones graves basándote solo en lo que te dice. Úsalo como apoyo, pero siempre consulta a un profesional para temas de salud, inversiones, legales o psicológicos.</div><div class="block block-blue"><div class="block-title">Clave del curso</div>Este tema es la base para la actividad práctica. Aquí aprenderás a pedirle a ChatGPT lo que necesitas en tu vida diaria.</div>'
+    },
+    {
+        titulo: '2. Recetas y alimentación',
+        num: '4 / 11',
+        body: '<p style="font-size:16px;">ChatGPT puede ayudarte con la cocina de muchas formas:</p><div class="block"><div class="block-title">¿Qué puedes pedirle?</div><ul style="font-size:15px;"><li><strong>Recetas con ingredientes específicos:</strong> "Dame una receta con pollo, arroz y verduras."</li><li><strong>Modificar recetas:</strong> "Convierte esta receta en versión vegetariana."</li><li><strong>Plan de comidas:</strong> "Crea un menú semanal saludable y económico."</li><li><strong>Consejos nutricionales:</strong> "¿Qué desayuno es alto en proteínas y bajo en azúcar?"</li><li><strong>Sustituciones:</strong> "¿Con qué puedo reemplazar el huevo en un pastel?"</li></ul></div><div class="block block-blue"><div class="block-title">Ejemplo rápido</div><em>"Dame una receta fácil de pasta con 5 ingredientes que tenga en casa."</em></div>'
+    },
+    {
+        titulo: '3. Consejos prácticos',
+        num: '5 / 11',
+        body: '<p style="font-size:16px;">Puedes pedirle consejos sobre una gran variedad de temas:</p><div class="block"><div class="block-title">Salud y bienestar</div>"Recomiéndame ejercicios sencillos para hacer en casa sin equipo." "¿Cómo mejorar mi postura al trabajar sentado?"</div><div class="block block-blue"><div class="block-title">Hogar y limpieza</div>"¿Cómo quitar manchas de vino tinto de una camisa?" "Dame tips para organizar el refrigerador."</div><div class="block block-pink"><div class="block-title">Finanzas personales</div>"¿Cómo hacer un presupuesto mensual sencillo?" "Consejos para ahorrar dinero siendo estudiante."</div>'
+    },
+    {
+        titulo: '4. Información general',
+        num: '6 / 11',
+        body: '<p style="font-size:16px;">ChatGPT es excelente para obtener información rápida y confiable sobre temas variados:</p><div class="block"><div class="block-title">¿Qué puedes preguntarle?</div><ul style="font-size:15px;"><li><strong>Explicaciones sencillas:</strong> "Explícame qué es el cambio climático como si tuviera 12 años."</li><li><strong>Resúmenes:</strong> "Resume en 3 puntos la historia de Internet."</li><li><strong>Comparaciones:</strong> "Diferencia entre ahorrar e invertir."</li><li><strong>Definiciones:</strong> "¿Qué significa margen de ganancia?"</li><li><strong>Datos curiosos:</strong> "Dame 5 datos interesantes sobre el espacio."</li></ul></div><div class="block block-blue"><div class="block-title">Recomendación</div>Siempre verifica la información importante con fuentes oficiales. ChatGPT es un excelente punto de partida, no la única fuente.</div>'
+    },
+    {
+        titulo: '5. Organización personal',
+        num: '7 / 11',
+        body: '<p style="font-size:16px;">Úsalo como tu asistente personal para organizar tu vida:</p><ul style="font-size:16px;line-height:2.2;"><li><strong>Listas de tareas:</strong> "Haz una lista de pendientes para mudanza."</li><li><strong>Rutinas diarias:</strong> "Crea una rutina matutina de 30 minutos."</li><li><strong>Recordatorios y fechas:</strong> "Recuérdame los pasos para tramitar mi pasaporte."</li><li><strong>Planificación:</strong> "Ayúdame a planear una fiesta de cumpleaños para 10 personas."</li><li><strong>Metas personales:</strong> "Dame un plan de 30 días para aprender lo básico de un idioma nuevo."</li></ul><div class="block block-pink"><div class="block-title">Tip</div>Pide todo en formato de <strong>lista o tabla</strong> para visualizarlo mejor. Ej: "Dame el plan semanal en una tabla con días, comidas y preparación."</div>'
+    },
+    {
+        titulo: '6. Ejemplos prácticos (1-3)',
+        num: '8 / 11',
+        body: '<div class="example-box"><h4>Ejemplo 1: Receta improvisada</h4><div class="prompt">"Tengo en casa: arroz, pollo, zanahoria, cebolla y salsa de tomate. Dame una receta fácil y rápida con estos ingredientes. Incluye instrucciones paso a paso."</div></div><div class="example-box"><h4>Ejemplo 2: Consejo de salud</h4><div class="prompt">"Trabajo 8 horas sentado frente a la computadora y me duele la espalda. Recomiéndame 3 ejercicios sencillos de estiramiento que pueda hacer en mi escritorio."</div></div><div class="example-box"><h4>Ejemplo 3: Información general</h4><div class="prompt">"Explícame qué es la inteligencia artificial en una sola frase sencilla que entienda cualquier persona."</div></div>'
+    },
+    {
+        titulo: '6. Ejemplos prácticos (4-6)',
+        num: '9 / 11',
+        body: '<div class="example-box"><h4>Ejemplo 4: Organización</h4><div class="prompt">"Necesito organizar mi semana de estudio. Trabajo de 9 a 5 y tengo 2 horas libres por la noche. Crea un horario de estudio para preparar un examen en 2 semanas. Incluye descansos."</div></div><div class="example-box"><h4>Ejemplo 5: Finanzas</h4><div class="prompt">"Gano $8,000 al mes. Mis gastos fijos son $3,500. Ayúdame a hacer un presupuesto mensual que incluya ahorro, entretenimiento e imprevistos. Dame la respuesta en tabla."</div></div><div class="example-box"><h4>Ejemplo 6: Viaje</h4><div class="prompt">"Quiero viajar 3 días a la playa con presupuesto limitado. Dame una lista de lo que debo llevar, cómo ahorrar en hospedaje y 5 actividades gratuitas para hacer."</div></div><div class="block block-blue"><div class="block-title">Nota importante</div>Estos ejemplos serán la base de la actividad práctica del curso. Practica modificando los prompts para obtener resultados distintos.</div>'
+    },
+    {
+        titulo: '7. Consejos para mejores resultados',
+        num: '10 / 11',
+        body: '<ul style="font-size:16px;line-height:2.4;"><li><strong>Sé específico:</strong> "Dame una receta" vs. "Dame una receta fácil de pollo con verduras, sin lactosa, para 2 personas."</li><li><strong>Indica el formato:</strong> "En lista", "en tabla", "paso a paso", "en un párrafo".</li><li><strong>Pide alternativas:</strong> "Dame 3 opciones diferentes" o "Sugiere variaciones".</li><li><strong>Itera y ajusta:</strong> Si no te gusta la respuesta, pide cambios específicos.</li><li><strong>Usa frases completas:</strong> Entre más contexto le des, mejor será el resultado.</li></ul><div class="block block-vino" style="margin-top:15px;"><div class="block-title">Recuerda</div>ChatGPT no te juzga. Puedes preguntar lo que sea, las veces que sea necesario, hasta obtener lo que buscas.</div>'
+    },
+    {
+        titulo: 'Conclusión',
+        num: '11 / 11',
+        body: '<ul style="font-size:16px;line-height:2.4;"><li>ChatGPT es una herramienta útil para <strong>situaciones cotidianas</strong>: cocina, consejos, información y organización.</li><li>Aprender a pedirle lo que necesitas <strong>te ahorra tiempo y esfuerzo</strong>.</li><li>La práctica es clave: <strong>entre más uses ChatGPT, mejor se te dará</strong>.</li></ul><div class="block center" style="margin-top:25px;"><div class="block-title">Frase final</div><em>"ChatGPT no reemplaza tu criterio, pero amplía tus posibilidades."</em></div>'
+    },
+    {
+        titulo: 'Gracias por su atención',
+        num: '11 / 11',
+        body: '<div class="final"><h2>¿Dudas o comentarios?</h2><p>Participa en el foro del tema</p><p style="margin-top:30px;color:#3d5a96;font-weight:700;">ICATHI 4.0 - Inteligencia Artificial para todos</p></div>'
+    }
+];
+
+var actual = 0;
+
+function renderSlide(i) {
+    var s = slides[i];
+    var c = document.getElementById("slides-container");
+    if (s.tipo === "portada") {
+        c.innerHTML = "<div class=\"slide portada\"><div class=\"portada-bg\"></div><div class=\"franja1\"></div><div class=\"franja2\"></div><div class=\"franja3\"></div><div class=\"franja4\"></div><div class=\"portada-content\"><div class=\"campus\">CAMPUS VIRTUAL</div><h1>Inteligencia Artificial<span>para Todos</span></h1><div class=\"tema-label\">TEMA:</div><div class=\"tema\">Usos prácticos en vida diaria:<br>recetas, consejos e información con ChatGPT</div><div class=\"instituto\">Instituto de Capacitación del Estado de Hidalgo</div><div class=\"fecha\">" + new Date().getFullYear() + "</div></div></div>";
+    } else {
+        c.innerHTML = "<div class=\"slide\"><div class=\"slide-header\"><h2>" + s.titulo + "</h2><span class=\"num\">" + s.num + "</span></div><div class=\"slide-body\">" + s.body + "</div><div class=\"slide-footer\"><span>ICATHI 4.0</span><span>" + s.num + "</span></div></div>";
+    }
+    document.getElementById("counter").textContent = "Diapositiva " + (i + 1) + " de " + slides.length;
+    var btns = document.querySelectorAll(".nav-bar button");
+    for (var j = 0; j < btns.length; j++) {
+        btns[j].className = (j === i) ? "activo" : "";
+    }
+}
+
+function sig() { if (actual < slides.length - 1) { actual++; renderSlide(actual); } }
+function ant() { if (actual > 0) { actual--; renderSlide(actual); } }
+
+document.addEventListener("DOMContentLoaded", function() {
+    var nav = document.createElement("div");
+    nav.className = "nav-bar";
+    for (var i = 0; i < slides.length; i++) {
+        (function(idx) {
+            var b = document.createElement("button");
+            b.textContent = idx + 1;
+            b.onclick = function() { actual = idx; renderSlide(idx); };
+            nav.appendChild(b);
+        })(i);
+    }
+    document.body.insertBefore(nav, document.querySelector(".nav-controls"));
+    renderSlide(0);
+});
+</script>
+</body>
+</html>
